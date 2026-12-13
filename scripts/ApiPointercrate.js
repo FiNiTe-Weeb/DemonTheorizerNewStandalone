@@ -4,7 +4,7 @@ class ApiPointercrate extends ApiInterface{
 		this.pageSize=pageSize;
 		this.totalSize=totalSize;
 		this.maxRankingForProgress=maxRankingForProgress;
-		this.scoreCacheEndpoint="https://cf-worker.finite-weeb.xyz/rankcache/pointercrate/leaderboard";
+		this.scoreCacheEndpoint="https://cf-worker.finite-weeb.xyz/rankcache/pointercrate_ratedplus/leaderboard";
 		this.scoreCache=null;
 		this.formulas={
 			"Latest":this.pointsFormula2024_04_25onwards,
@@ -17,13 +17,16 @@ class ApiPointercrate extends ApiInterface{
 			"Unused? Feb 2019 formula":this.pointsFormula2019_02_24UNUSED,
 			"Pre 2019/03/04 update":this.pointsFormulaPre2019_03_04
 		};
+        this.skipUnrated=false;
+        //this.lbSuffix="ratedplus";
 	}
 	
 	init(){
 		let thisRef=this;
 		let levelsPromise=new Promise(function(res,rej){
 			thisRef.pageLoader().then(function(levelData){
-		//populate internal data
+		        //populate internal data
+                levelData=levelData.slice(0,thisRef.totalSize);
 				thisRef.levelData=levelData;
 				thisRef.levelPositionToId={};
 				thisRef.levelIDtoIndex={};
@@ -69,17 +72,27 @@ class ApiPointercrate extends ApiInterface{
         log.i("loading page "+(afterPage+1));
 		let thisRef=this;
         let fetchPromise=new Promise(function(res,rej){//todo: handle error idk
-            fetch(thisRef.endpoint+"v2/demons/listed/?limit="+Math.min(pageLength,limit)+"&after="+(afterPage*pageLength)).then(function(resp){
+            fetch(thisRef.endpoint+"v2/demons/listed/?limit="+pageLength+"&after="+(afterPage*pageLength)).then(function(resp){
 				if(!resp.ok){
 					return Promise.reject(resp);
 				}
                 return resp.json();
             }).then(function(data){
-                if(data.length>=pageLength&&limit>pageLength){//probably not last page
-                    let prom=appendPromiseArr(data,thisRef.pageLoader(afterPage+1,pageLength,limit-pageLength));
+                let filteredLvls=data.filter(function(item){
+                        return item.rated||(!thisRef.skipUnrated);
+                    }).map(function(item){
+                        return {
+                            id:item.id,
+                            position:thisRef.skipUnrated?item.rated_position:item.position,
+                            name:item.name,
+                            requirement:item.requirement
+                        };
+                    });
+                if(data.length>=pageLength&&limit>pageLength){//probably not last page, also data in this line should NOT be filteredLvls since thats expected to be shorter
+                    let prom=appendPromiseArr(filteredLvls,thisRef.pageLoader(afterPage+1,pageLength,limit-filteredLvls.length));
                     res(prom);
                 }else{//last page
-                    res(data);
+                    res(filteredLvls);
                 }
             }).catch(rej);
         });
@@ -115,7 +128,8 @@ class ApiPointercrate extends ApiInterface{
         let unsortedRecords=playerData.records;
         for(let i=0;i<unsortedRecords.length;i++){
             let item=unsortedRecords[i];
-            if(!(item.demon.position>this.totalSize)){
+            let level=this.getLevelByID(item.demon.id);
+            if(level&&!(level.position>this.totalSize)){
                 records[item.demon.id]={progress:item.progress};
             }
         }
@@ -124,7 +138,8 @@ class ApiPointercrate extends ApiInterface{
         let verifiedRecords=playerData.verified;
         for(let i=0;i<verifiedRecords.length;i++){
             let item=verifiedRecords[i];
-            if(!(item.position>this.totalSize)){
+            let level=this.getLevelByID(item.id);
+            if(level&&!(level.position>this.totalSize)){
                 records[item.id]={progress:100};
             }
         }

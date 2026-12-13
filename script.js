@@ -15,6 +15,7 @@
     let calcState=new CalcState();
 	
 	ApiInterface.registerApiInstance("pointercrate",new ApiPointercrate());
+	ApiInterface.registerApiInstance("pointercrate_demonlist",new ApiPointercrateDemonlist());
 	ApiInterface.registerApiInstance("aredl",new ApiAREDL());
 	ApiInterface.registerApiInstance("insaneDemonList",new ApiInsaneDemonList());
 	ApiInterface.registerApiInstance("lowRefreshRateList",new ApiLowRefreshRateList());
