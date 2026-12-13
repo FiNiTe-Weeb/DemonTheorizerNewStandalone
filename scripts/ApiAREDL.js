@@ -220,7 +220,7 @@ class ApiAREDL extends ApiInterface{
     */
     getRankEstimate(score,playerID){
 		let actualRank=Infinity;
-		if(this.scoreCache.data!=null){
+		if(this.scoreCache!=null){
 			if(playerID!=0){
 				for(let i=0;i<this.scoreCache.data.length;i++){
 					if(playerID==this.scoreCache.data[i].user.id){
