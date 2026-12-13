@@ -22,7 +22,7 @@ function round(value=1,decimalPlaces=2){
  *@param val - If -2, returns not implemented, if -1, returns error, else returns the value
 */
 function msgIfErrValue(val){
-	if(val>=0){
+	if(!(val<0)){ //like this to allow non numeric values
 		return val;
 	}else if(val==-1){
 		return "Error";

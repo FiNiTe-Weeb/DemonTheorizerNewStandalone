@@ -5,6 +5,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 		this.totalSize=totalSize;
 		this.maxRankingForProgress=maxRankingForProgress;
 		this.scoreCacheEndpoint="https://cf-worker.finite-weeb.xyz/rankcache/pointercrate_ratedplus/leaderboard";
+        this.scoreCacheVersion=2;
 		this.scoreCache=null;
 		this.formulas={
 			"Latest":this.pointsFormula2024_04_25onwards,
@@ -44,6 +45,9 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 				if(data.status&&data.status>=400){
 					return Promise.reject(data);
 				}
+                if(data.version!=thisRef.scoreCacheVersion){
+                    return Promise.reject("score cache has version "+data.version+" instead of "+thisRef.scoreCacheVersion);
+                }
 				thisRef.scoreCache=data;
 				res(data);
 			}).catch(function(err){
@@ -172,23 +176,23 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 		let actualRank=Infinity;
 		if(this.scoreCache!=null){
 			if(playerID!=0){
-				for(let i=0;i<this.scoreCache.length;i++){
-					if(playerID==this.scoreCache[i].id){
-						actualRank=this.scoreCache[i].rank;
+				for(let i=0;i<this.scoreCache.data.length;i++){
+					if(playerID==this.scoreCache.data[i].id){
+						actualRank=this.scoreCache.data[i].rank;
 						break;
 					}
 				}
 			}
 			
-			for(let i=0;i<this.scoreCache.length;i++){
-				if(round(score,6)>=round(this.scoreCache[i].score,6)){//round to avoid some inconsistency, cuz my js and pointercrate values differentiate by a tiny bit (like part per trillion or smth) (e.g. i dont want 1234.1231234 to be treated as bigger than 1234.1231233 cuz thats likely to just be differences in calculation, lrr and idl code doesnt need this logic cuz im calculating those scores in js anyway)
+			for(let i=0;i<this.scoreCache.data.length;i++){
+				if(round(score,6)>=round(this.scoreCache.data[i].score,6)){//round to avoid some inconsistency, cuz my js and pointercrate values differentiate by a tiny bit (like part per trillion or smth) (e.g. i dont want 1234.1231234 to be treated as bigger than 1234.1231233 cuz thats likely to just be differences in calculation, lrr and idl code doesnt need this logic cuz im calculating those scores in js anyway)
 					let rank=i+1;
 					if(actualRank<rank){rank--;} //if their real rank is above (smaller) their theoretical rank, we remove 1 from the rank to account for the fact there should be 1 less spot taken
 					return rank;
 				}
 			}
-			if(round(this.scoreCache[this.scoreCache.length-1].score,6)>round(score,6)){ //if less score than anyone on lb (if 0 scores disappear)
-				return this.scoreCache.length+1;
+			if(round(this.scoreCache.data[this.scoreCache.data.length-1].score,6)>round(score,6)){ //if less score than anyone on lb (if 0 scores disappear)
+				return (this.scoreCache.fullList?"":">")+(this.scoreCache.data.length+1);
 			}
 		}
 		return -1;
