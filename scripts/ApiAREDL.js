@@ -238,7 +238,11 @@ class ApiAREDL extends ApiInterface{
 				}
 			}
 			if(round((this.scoreCache.data[this.scoreCache.data.length-1].total_points/10),1)>round(score,1)){ //if less score than anyone on lb
-				return (this.scoreCache.fullList?"":">")+(this.scoreCache.data.length+1);
+				if(this.scoreCache.fullList){
+					return this.scoreCache.data.length+1;
+				}else{
+					return ">"+this.scoreCache.data.length;
+				}
 			}
 		}
 		return -1;

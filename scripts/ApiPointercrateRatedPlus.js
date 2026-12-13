@@ -192,7 +192,11 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 				}
 			}
 			if(round(this.scoreCache.data[this.scoreCache.data.length-1].score,6)>round(score,6)){ //if less score than anyone on lb (if 0 scores disappear)
-				return (this.scoreCache.fullList?"":">")+(this.scoreCache.data.length+1);
+				if(this.scoreCache.fullList){
+					return this.scoreCache.data.length+1;
+				}else{
+					return ">"+this.scoreCache.data.length;
+				}
 			}
 		}
 		return -1;
