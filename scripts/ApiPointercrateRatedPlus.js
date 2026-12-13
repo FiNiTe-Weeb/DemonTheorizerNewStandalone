@@ -1,4 +1,4 @@
-class ApiPointercrate extends ApiInterface{
+class ApiPointercrateRatedPlus extends ApiInterface{
 	constructor(apiEndpoint="https://pointercrate.com/api/",pageSize=75,totalSize=150,maxRankingForProgress=75){
 		super(apiEndpoint);
 		this.pageSize=pageSize;

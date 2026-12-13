@@ -14,13 +14,13 @@
     let log=new Logger();
     let calcState=new CalcState();
 	
-	ApiInterface.registerApiInstance("pointercrate",new ApiPointercrate());
+	ApiInterface.registerApiInstance("pointercrate_ratedplus",new ApiPointercrateRatedPlus());
 	ApiInterface.registerApiInstance("pointercrate_demonlist",new ApiPointercrateDemonlist());
 	ApiInterface.registerApiInstance("aredl",new ApiAREDL());
 	ApiInterface.registerApiInstance("insaneDemonList",new ApiInsaneDemonList());
 	ApiInterface.registerApiInstance("lowRefreshRateList",new ApiLowRefreshRateList());
 	ApiInterface.registerApiInstance("test",new ApiInterface());
-	let startApi="pointercrate";
+	let startApi="pointercrate_ratedplus";
 	let defaultApiFromURL=getPararms.get("defaultApi");
 	if(defaultApiFromURL!=null&& typeof defaultApiFromURL==="string"&&calcState.apis[defaultApiFromURL]!==undefined){
 		startApi=defaultApiFromURL;
