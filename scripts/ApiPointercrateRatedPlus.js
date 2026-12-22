@@ -219,7 +219,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 			let listLen=100;
             let score=listLen/((listLen/5)+((-listLen/5)+1)*Math.exp(-0.008*position));
             if(progress!==100){
-                score=ApiPointercrate.old2019_03_04Progress(score,progress,requirement); //idk if this is correct but i hope it is
+                score=ApiPointercrateRatedPlus.old2019_03_04Progress(score,progress,requirement); //idk if this is correct but i hope it is
             }
 			return score;
 		}
@@ -267,7 +267,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
         }else{
             let score=100.0 * Math.exp(-0.03 * (position - 1.0))
             if(progress!==100){
-                score=ApiPointercrate.old2019_03_04Progress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.old2019_03_04Progress(score,progress,requirement);
             }
             return score;
         }
@@ -288,7 +288,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
         }else{
             let score=150*Math.exp((1 - position) * Math.log(1 / 30) / (-149));
             if(progress!==100){
-                score=ApiPointercrate.old2020_02_24Progress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.old2020_02_24Progress(score,progress,requirement);
             }
             return score;
         }
@@ -309,7 +309,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
 			let baseScore=(position<=10)?250:150;
             let score=baseScore*Math.exp((1 - position) * Math.log(1 / 30) / (-149));
             if(progress!==100){
-                score=ApiPointercrate.old2020_05_15Progress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.old2020_05_15Progress(score,progress,requirement);
             }
             return score;
         }
@@ -329,7 +329,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
         }else{
             let score=150*Math.exp((1 - position) * Math.log(1 / 30) / (-149));
             if(progress!==100){
-                score=ApiPointercrate.commonProgress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.commonProgress(score,progress,requirement);
             }
             return score;
         }
@@ -376,7 +376,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
                 score=0;
             }
             if(progress!==100){
-                score=ApiPointercrate.commonProgress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.commonProgress(score,progress,requirement);
             }
             return score;
         }
@@ -416,7 +416,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
                 score=0;
             }
             if(progress!==100){
-                score=ApiPointercrate.commonProgress(score,progress,requirement);
+                score=ApiPointercrateRatedPlus.commonProgress(score,progress,requirement);
             }
             return score;
         }
@@ -450,7 +450,7 @@ class ApiPointercrateRatedPlus extends ApiInterface{
             score=0;
         }
         if(progress!==100){
-            score=ApiPointercrate.commonProgress(score,progress,requirement);
+            score=ApiPointercrateRatedPlus.commonProgress(score,progress,requirement);
         }
         return score;
         
